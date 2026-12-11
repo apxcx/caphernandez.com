@@ -807,7 +807,7 @@ img, video { max-width: 100%; }
 @media (max-width: 560px) {
   .hero-art { object-position: 15% top; }
   .hero { min-height: 850px; align-items: flex-start; }
-  .hero-grid { padding: 255px 0 45px; }
+  .hero-grid { padding: 305px 0 45px; }
   .hero-copy { width: 100%; max-width: 100%; margin: 0 auto; text-align: center; }
   .hero-kicker { align-self: center; margin: 0 auto 20px; }
   .hero-title { width: 100%; margin: 0 auto 24px; font-size: clamp(34px, 10vw, 42px); line-height: .92; text-align: center; }
@@ -880,7 +880,7 @@ img, video { max-width: 100%; }
 @media (min-width: 561px) and (max-width: 1119px) {
   .hero-art { object-position: 15% top; }
   .hero { min-height: 920px; align-items: flex-start; }
-  .hero-grid { padding: 225px 0 60px; }
+  .hero-grid { padding: 275px 0 60px; }
   .hero-copy { position: static; width: 100%; max-width: 760px; margin: 0 auto; text-align: center; }
   .hero-kicker { margin: 0 auto 24px; }
   .hero-title { width: 100%; margin: 0 auto 28px; font-size: clamp(48px, 6vw, 72px); line-height: .96; text-align: center; }
