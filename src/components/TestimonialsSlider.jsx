@@ -1,4 +1,3 @@
-import { useRef } from 'react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay, Navigation, Pagination } from 'swiper/modules'
 import 'swiper/css'
@@ -41,9 +40,6 @@ function Arrow({ direction }) {
 }
 
 export default function TestimonialsSlider() {
-  const prevRef = useRef(null)
-  const nextRef = useRef(null)
-
   return <section className="section speaking-story" id="Speaking">
     <div className="rail speaking-story-rail">
       <img className="from-quiet-logo" src="/assets/live/ch-cm-wt-h-1.png" alt="Cap Hernandez" />
@@ -54,21 +50,7 @@ export default function TestimonialsSlider() {
           loop={false}
           speed={0}
           autoplay={{ delay: 0, disableOnInteraction: false, pauseOnMouseEnter: false }}
-          navigation={{ prevEl: prevRef.current, nextEl: nextRef.current }}
-          onBeforeInit={(swiper) => {
-            swiper.params.navigation.prevEl = prevRef.current
-            swiper.params.navigation.nextEl = nextRef.current
-          }}
-          onSwiper={(swiper) => {
-            requestAnimationFrame(() => {
-              if (!prevRef.current || !nextRef.current) return
-              swiper.params.navigation.prevEl = prevRef.current
-              swiper.params.navigation.nextEl = nextRef.current
-              swiper.navigation.destroy()
-              swiper.navigation.init()
-              swiper.navigation.update()
-            })
-          }}
+          navigation={{ prevEl: '.live-prev', nextEl: '.live-next' }}
           pagination={{ clickable: true }}
           className="live-swiper"
         >
@@ -82,8 +64,8 @@ export default function TestimonialsSlider() {
           </SwiperSlide>)}
         </Swiper>
         <div className="live-swiper-controls">
-          <button ref={prevRef} className="live-prev" aria-label="Previous slide"><Arrow direction="prev" /></button>
-          <button ref={nextRef} className="live-next" aria-label="Next slide"><Arrow direction="next" /></button>
+          <button className="live-prev" aria-label="Previous slide"><Arrow direction="prev" /></button>
+          <button className="live-next" aria-label="Next slide"><Arrow direction="next" /></button>
         </div>
       </div>
       <div className="book-cap-cta"><a className="ghost-button" href="mailto:cap@uncapped.asia">BOOK CAP FOR YOUR EVENT</a></div>
