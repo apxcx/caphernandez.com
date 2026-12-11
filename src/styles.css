@@ -794,16 +794,34 @@ img, video { max-width: 100%; }
   .hero-cta { min-height: 52px; }
 }
 
+/* Keep the subject's face clear: on portrait devices the source artwork leaves open space to the right. */
+@media (max-width: 900px) {
+  .hero-art { object-position: 42% center; }
+  .hero-copy { width: min(64%, 520px); max-width: 100%; margin-left: auto; margin-right: 0; text-align: right; }
+  .hero-kicker { align-self: flex-end; margin-left: auto; margin-right: 0; }
+  .hero-title { width: 100%; margin-left: auto; text-align: right; }
+  .hero-subtitle { width: 100%; max-width: none; margin-left: auto; text-align: right; }
+  .hero-cta { margin-left: auto; }
+}
+
+@media (max-width: 560px) {
+  .hero-art { object-position: 44% center; }
+  .hero-copy { width: min(76%, 320px); }
+  .hero-title { font-size: clamp(34px, 10vw, 42px); line-height: .92; }
+  .hero-subtitle { font-size: 14px; line-height: 20px; }
+  .hero-cta { min-height: 54px; padding-inline: 18px; font-size: 13px; }
+}
+
 /* Larger tablet containment: iPad Pro 13 and Surface Pro retain the tablet flow instead of desktop fixed offsets. */
 @media (min-width: 901px) and (max-width: 1119px) {
   .hero { min-height: 760px; padding-top: 84px; display: flex; align-items: center; }
-  .hero-art { object-position: 26% center; }
+  .hero-art { object-position: 32% center; }
   .hero-grid { height: auto; padding: 84px 0 80px; }
-  .hero-copy { position: static; width: 100%; max-width: 720px; margin-inline: auto; text-align: left; }
+  .hero-copy { position: static; width: 62%; max-width: 720px; margin-left: auto; margin-right: 0; text-align: right; }
   .hero-kicker { margin: 0 0 28px; }
-  .hero-title { width: 100%; max-width: 100%; margin-bottom: 28px; font-size: clamp(52px, 7vw, 72px); line-height: .96; text-align: left; }
-  .hero-subtitle { width: auto; max-width: 520px; margin: 0 0 25px; text-align: left; }
-  .hero-cta { margin-left: 0; }
+  .hero-title { width: 100%; max-width: 100%; margin-bottom: 28px; font-size: clamp(52px, 7vw, 72px); line-height: .96; text-align: right; }
+  .hero-subtitle { width: 100%; max-width: 520px; margin: 0 0 25px; text-align: right; }
+  .hero-cta { margin-left: auto; }
 
   .value-right-head { width: 100%; padding-right: 0; align-items: center; text-align: center; }
   .value-uncapped { font-size: clamp(56px, 8vw, 80px); }
